@@ -1,0 +1,128 @@
+import React, { useState } from "react";
+
+const quizData = [
+  {
+    question:
+      "What does the “Quests” section on the Developer Resources page offer?",
+    options: [
+      "A) A certification exam only for validators",
+      "B) Guided learning journeys covering architecture, Daml basics, and smart-contract building",
+      "C) A marketplace to buy developer tools",
+      "D) Only online webinars without hands-on assignments",
+    ],
+    answer: 1,
+  },
+  {
+    question:
+      "Which of the following is not listed under the “Canton Docs” sections on the Developer Resources page?",
+    options: [
+      "A) Build — how to build applications on Canton",
+      "B) Operate — how to run a Participant Node",
+      "C) DeFi — how to launch decentralized exchanges",
+      "D) Integrate — how to integrate a wallet or exchange",
+    ],
+    answer: 2,
+  },
+  {
+    question:
+      "What incentive structure is mentioned on the Developer Resources page for builders on the Canton Network?",
+    options: [
+      "A) Builders receive fixed salaries regardless of usage",
+      "B) Builders earn rewards because the tokenomics ensures that most rewards flow to application providers",
+      "C) Builders must pay to deploy apps and receive no rewards",
+      "D) Builders only receive rewards if they also run validator infrastructure",
+    ],
+    answer: 1,
+  },
+  {
+    question:
+      "Which of the following utility categories appears under “Utilities for Builders” on the Developer Resources page?",
+    options: [
+      "A) Dev Tools — including wallets and node-services",
+      "B) Marketing Tools only",
+      "C) Social Media Tools",
+      "D) None of the above",
+    ],
+    answer: 0,
+  },
+  {
+    question:
+      "What community resources are offered for developers on the Canton Network’s Developer Resources page?",
+    options: [
+      "A) Only a blog",
+      "B) A forum, Discord, Telegram, blogs & updates",
+      "C) A private chat room only accessible to validators",
+      "D) Only email support",
+    ],
+    answer: 1,
+  },
+];
+
+export default function CantonQuiz() {
+  const [current, setCurrent] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selected, setSelected] = useState(null);
+  const [showScore, setShowScore] = useState(false);
+
+  const handleAnswer = (index) => {
+    setSelected(index);
+    if (index === quizData[current].answer) setScore(score + 1);
+
+    setTimeout(() => {
+      const next = current + 1;
+      if (next < quizData.length) {
+        setCurrent(next);
+        setSelected(null);
+      } else {
+        setShowScore(true);
+      }
+    }, 600);
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100 p-6">
+      <div className="bg-white rounded-2xl shadow-lg p-8 max-w-xl w-full text-center">
+        {showScore ? (
+          <>
+            <h1 className="text-2xl font-bold mb-4">
+              You scored {score} / {quizData.length}
+            </h1>
+            <button
+              className="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700"
+              onClick={() => {
+                setCurrent(0);
+                setScore(0);
+                setShowScore(false);
+              }}
+            >
+              Restart Quiz
+            </button>
+          </>
+        ) : (
+          <>
+            <h2 className="text-lg font-semibold mb-4">
+              {quizData[current].question}
+            </h2>
+            <div className="grid gap-3">
+              {quizData[current].options.map((opt, i) => (
+                <button
+                  key={i}
+                  onClick={() => handleAnswer(i)}
+                  className={`py-2 px-4 rounded-lg border text-left transition ${
+                    selected === i
+                      ? i === quizData[current].answer
+                        ? "bg-green-500 text-white"
+                        : "bg-red-500 text-white"
+                      : "bg-gray-50 hover:bg-gray-100"
+                  }`}
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
